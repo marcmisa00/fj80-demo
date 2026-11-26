@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FJ80 Subscription Plans</title>
+<meta name="robots" content="noindex">
+<style>
+.demo-home{position:fixed;right:16px;bottom:16px;z-index:50;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border-radius:99px;background:#15302A;color:#FFFFFF !important;font:600 14px/1 Inter,system-ui,sans-serif;text-decoration:none;box-shadow:0 6px 20px rgba(21,48,42,.25)}
+.demo-home:hover{background:#24453D}
+.demo-home:focus-visible{outline:3px solid #E8B04B;outline-offset:2px}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<a class="demo-home" href="index.html">&larr; All screens</a>
+<template id="screen">
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Plus+Jakarta+Sans:wght@600;700;800&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F6F5F1}
+a{color:#1F5C4D}a:hover{color:#15302A}
+</style>
+</helmet>
+<div style="background: #F6F5F1; color: #3D4F49; font-family: Inter, system-ui, sans-serif; font-size: 16px; line-height: 1.6; min-height: 100vh">
+
+<header style="background: #FFFFFF; border-bottom: 1px solid #E2E0D8">
+<div style="max-width: 1200px; margin: 0 auto; padding: 16px 24px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px">
+<a href="home.html" style="display: flex; align-items: center; gap: 12px; text-decoration: none">
+<span style="width: 44px; height: 44px; border-radius: 10px; background: #1F5C4D; color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; font-size: 16px">FJ80</span>
+<span style="display: flex; flex-direction: column; line-height: 1.2"><span style="font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 700; font-size: 18px; color: #15302A">FJ80</span><span style="font-size: 13px; color: #5E6E68">HR Consultancy</span></span>
+</a>
+<nav aria-label="Main" style="display: flex; flex-wrap: wrap; align-items: center; gap: 4px 24px; font-size: 15px; font-weight: 500">
+<a href="home.html" style="color: #15302A; text-decoration: none; padding: 10px 0">Services</a>
+<a href="plans.html" aria-current="page" style="color: #1F5C4D; text-decoration: none; padding: 10px 0; font-weight: 700; border-bottom: 2px solid #1F5C4D">Plans</a>
+<a href="home.html" style="color: #15302A; text-decoration: none; padding: 10px 0">Achievements</a>
+<a href="home.html" style="color: #15302A; text-decoration: none; padding: 10px 0">About</a>
+<a href="home.html" style="color: #15302A; text-decoration: none; padding: 10px 0">Contact</a>
+<a href="book.html" style="background: #1F5C4D; color: #FFFFFF; text-decoration: none; padding: 11px 20px; border-radius: 10px; font-weight: 600">Book a Meeting</a>
+</nav>
+</div>
+</header>
+
+<section style="max-width: 1200px; margin: 0 auto; padding: 64px 24px 24px; display: flex; flex-direction: column; align-items: center; gap: 16px; text-align: center">
+<h1 style="margin: 0; font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; font-size: 44px; line-height: 1.15; color: #15302A">Choose the HR support you need</h1>
+<p style="margin: 0; font-size: 18px; max-width: 620px">Every plan includes a named consultant and a private portal where we track your progress and keep your files.</p>
+<div role="group" aria-label="Billing period" style="display: flex; background: #FFFFFF; border: 1px solid #E2E0D8; border-radius: 12px; padding: 4px; gap: 4px; margin-top: 8px">
+<button type="button" onClick="{{ setMonthly }}" aria-pressed="{{ isMonthly }}" style="{{ monthlyStyle }}">Monthly</button>
+<button type="button" onClick="{{ setAnnual }}" aria-pressed="{{ isAnnual }}" style="{{ annualStyle }}">Annual · [2 months free]</button>
+</div>
+</section>
+
+<section style="max-width: 1200px; margin: 0 auto; padding: 24px 24px 48px; display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 20px; align-items: stretch">
+
+<article style="{{ starterCard }}">
+<h2 style="margin: 0; font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 700; font-size: 22px; color: #15302A">Starter</h2>
+<p style="margin: 0; font-size: 15px">For small teams that need the basics done right.</p>
+<span style="font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; font-size: 36px; color: #15302A">{{ starterPrice }}<span style="font-size: 16px; font-weight: 500; color: #5E6E68"> {{ per }}</span></span>
+<span style="font-size: 14px; font-weight: 600; color: #15302A">Up to [20] employees</span>
+<ul style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 10px; font-size: 15px">
+<li style="display: flex; gap: 10px"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1F5C4D" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="flex: none; margin-top: 2px"><path d="M5 12l5 5L20 7"></path></svg>Semi-monthly payroll processing</li>
+<li style="display: flex; gap: 10px"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1F5C4D" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="flex: none; margin-top: 2px"><path d="M5 12l5 5L20 7"></path></svg>SSS, PhilHealth, Pag-IBIG remittance reports</li>
+<li style="display: flex; gap: 10px"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1F5C4D" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="flex: none; margin-top: 2px"><path d="M5 12l5 5L20 7"></path></svg>[2] consultation hours a month</li>
+<li style="display: flex; gap: 10px"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1F5C4D" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="flex: none; margin-top: 2px"><path d="M5 12l5 5L20 7"></path></svg>Email support, 2 business days</li>
+</ul>
+<button type="button" onClick="{{ pickStarter }}" style="{{ starterBtn }}">{{ starterLabel }}</button>
+</article>
+
+<article style="{{ businessCard }}">
+<span style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap"><h2 style="margin: 0; font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 700; font-size: 22px; color: #15302A">Business</h2><span style="font-size: 12px; font-weight: 600; background: #E6EFEB; color: #1F5C4D; padding: 3px 10px; border-radius: 99px">Most chosen</span></span>
+<p style="margin: 0; font-size: 15px">For growing companies that want HR fully covered.</p>
+<span style="font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; font-size: 36px; color: #15302A">{{ businessPrice }}<span style="font-size: 16px; font-weight: 500; color: #5E6E68"> {{ per }}</span></span>
+<span style="font-size: 14px; font-weight: 600; color: #15302A">Up to [100] employees</span>
+<ul style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 10px; font-size: 15px">
+<li style="display: flex; gap: 10px"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1F5C4D" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="flex: none; margin-top: 2px"><path d="M5 12l5 5L20 7"></path></svg>Everything in Starter</li>
+<li style="display: flex; gap: 10px"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1F5C4D" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="flex: none; margin-top: 2px"><path d="M5 12l5 5L20 7"></path></svg>Recruitment for up to [3] roles a month</li>
+<li style="display: flex; gap: 10px"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1F5C4D" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="flex: none; margin-top: 2px"><path d="M5 12l5 5L20 7"></path></svg>Employee handbook and policy updates</li>
+<li style="display: flex; gap: 10px"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1F5C4D" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="flex: none; margin-top: 2px"><path d="M5 12l5 5L20 7"></path></svg>Labor relations advice and NTE drafting</li>
+<li style="display: flex; gap: 10px"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1F5C4D" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="flex: none; margin-top: 2px"><path d="M5 12l5 5L20 7"></path></svg>Priority support, 1 business day</li>
+</ul>
+<button type="button" onClick="{{ pickBusiness }}" style="{{ businessBtn }}">{{ businessLabel }}</button>
+</article>
+
+<article style="{{ enterpriseCard }}">
+<h2 style="margin: 0; font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 700; font-size: 22px; color: #15302A">Enterprise</h2>
+<p style="margin: 0; font-size: 15px">For large or multi-site companies with a full HR function.</p>
+<span style="font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; font-size: 36px; color: #15302A">Custom quote</span>
+<span style="font-size: 14px; font-weight: 600; color: #15302A">100+ employees</span>
+<ul style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 10px; font-size: 15px">
+<li style="display: flex; gap: 10px"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1F5C4D" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="flex: none; margin-top: 2px"><path d="M5 12l5 5L20 7"></path></svg>Everything in Business</li>
+<li style="display: flex; gap: 10px"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1F5C4D" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="flex: none; margin-top: 2px"><path d="M5 12l5 5L20 7"></path></svg>On-site HR officer [days per week]</li>
+<li style="display: flex; gap: 10px"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1F5C4D" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="flex: none; margin-top: 2px"><path d="M5 12l5 5L20 7"></path></svg>Training programs for supervisors</li>
+<li style="display: flex; gap: 10px"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1F5C4D" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="flex: none; margin-top: 2px"><path d="M5 12l5 5L20 7"></path></svg>Quarterly HR audit and report</li>
+</ul>
+<button type="button" onClick="{{ pickEnterprise }}" style="{{ enterpriseBtn }}">{{ enterpriseLabel }}</button>
+</article>
+</section>
+
+<section aria-labelledby="signup-title" style="max-width: 760px; margin: 0 auto; padding: 0 24px 80px">
+<form style="background: #FFFFFF; border: 1px solid #E2E0D8; border-radius: 16px; padding: 32px; display: flex; flex-direction: column; gap: 20px">
+<div style="display: flex; flex-direction: column; gap: 4px">
+<h2 id="signup-title" style="margin: 0; font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 700; font-size: 24px; color: #15302A">Sign up for {{ planName }}</h2>
+<p style="margin: 0; font-size: 15px">{{ planNote }} We confirm within 1 business day. No payment is taken online.</p>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px">
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 600; color: #15302A">Company name<input type="text" placeholder="e.g. Your Company Inc." style="font: inherit; font-weight: 400; padding: 12px 14px; border: 1px solid #CFCCC2; border-radius: 10px; background: #FFFFFF; color: #15302A"></label>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 600; color: #15302A">Number of employees<input type="number" placeholder="e.g. 45" style="font: inherit; font-weight: 400; padding: 12px 14px; border: 1px solid #CFCCC2; border-radius: 10px; background: #FFFFFF; color: #15302A"></label>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 600; color: #15302A">Contact person<input type="text" placeholder="Full name" style="font: inherit; font-weight: 400; padding: 12px 14px; border: 1px solid #CFCCC2; border-radius: 10px; background: #FFFFFF; color: #15302A"></label>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 600; color: #15302A">Mobile number<input type="tel" placeholder="09XX XXX XXXX" style="font: inherit; font-weight: 400; padding: 12px 14px; border: 1px solid #CFCCC2; border-radius: 10px; background: #FFFFFF; color: #15302A"></label>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 600; color: #15302A">Email<input type="email" placeholder="name@company.com" style="font: inherit; font-weight: 400; padding: 12px 14px; border: 1px solid #CFCCC2; border-radius: 10px; background: #FFFFFF; color: #15302A"></label>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 600; color: #15302A">Preferred start date<input type="date" style="font: inherit; font-weight: 400; padding: 11px 14px; border: 1px solid #CFCCC2; border-radius: 10px; background: #FFFFFF; color: #15302A"></label>
+</div>
+<label style="display: flex; gap: 10px; align-items: flex-start; font-size: 14px"><input type="checkbox" style="width: 20px; height: 20px; margin: 2px 0 0; flex: none; accent-color: #1F5C4D">I agree that FJ80 may use these details to contact me about this plan, as described in the Privacy Notice (Data Privacy Act of 2012).</label>
+<div style="display: flex; flex-wrap: wrap; gap: 12px; align-items: center">
+<button type="button" style="background: #1F5C4D; color: #FFFFFF; border: 0; padding: 14px 28px; border-radius: 10px; font: inherit; font-weight: 600; cursor: pointer">Send sign-up request</button>
+<a href="book.html" style="font-weight: 600; padding: 12px 4px">Not sure yet? Book a free consultation</a>
+</div>
+</form>
+</section>
+
+</div>
+</template>
+<script type="text/plain" id="screen-logic">
+class Component extends DCLogic {
+renderVals() {
+var billing = (this.state && this.state.billing) || 'monthly';
+var plan = (this.state && this.state.plan) || 'business';
+var self = this;
+var on = 'background: #1F5C4D; color: #FFFFFF; border: 0; padding: 10px 20px; border-radius: 9px; font: inherit; font-size: 15px; font-weight: 600; cursor: pointer; min-height: 44px';
+var off = 'background: transparent; color: #15302A; border: 0; padding: 10px 20px; border-radius: 9px; font: inherit; font-size: 15px; font-weight: 500; cursor: pointer; min-height: 44px';
+var cardOn = 'background: #FFFFFF; border: 2px solid #1F5C4D; border-radius: 16px; padding: 27px; display: flex; flex-direction: column; gap: 14px; box-shadow: 0 8px 24px rgba(21,48,42,0.08)';
+var cardOff = 'background: #FFFFFF; border: 1px solid #E2E0D8; border-radius: 16px; padding: 28px; display: flex; flex-direction: column; gap: 14px';
+var btnOn = 'margin-top: auto; background: #1F5C4D; color: #FFFFFF; border: 0; padding: 14px 20px; border-radius: 10px; font: inherit; font-weight: 600; cursor: pointer';
+var btnOff = 'margin-top: auto; background: #FFFFFF; color: #15302A; border: 1px solid #CFCCC2; padding: 13px 20px; border-radius: 10px; font: inherit; font-weight: 600; cursor: pointer';
+var annual = billing === 'annual';
+var names = { starter: 'Starter', business: 'Business', enterprise: 'Enterprise' };
+return {
+isMonthly: !annual, isAnnual: annual,
+monthlyStyle: annual ? off : on,
+annualStyle: annual ? on : off,
+setMonthly: function () { self.setState({ billing: 'monthly' }); },
+setAnnual: function () { self.setState({ billing: 'annual' }); },
+per: annual ? '/ year' : '/ month',
+starterPrice: annual ? '₱[00,000]' : '₱[0,000]',
+businessPrice: annual ? '₱[000,000]' : '₱[00,000]',
+starterCard: plan === 'starter' ? cardOn : cardOff,
+businessCard: plan === 'business' ? cardOn : cardOff,
+enterpriseCard: plan === 'enterprise' ? cardOn : cardOff,
+starterBtn: plan === 'starter' ? btnOn : btnOff,
+businessBtn: plan === 'business' ? btnOn : btnOff,
+enterpriseBtn: plan === 'enterprise' ? btnOn : btnOff,
+starterLabel: plan === 'starter' ? 'Selected' : 'Choose Starter',
+businessLabel: plan === 'business' ? 'Selected' : 'Choose Business',
+enterpriseLabel: plan === 'enterprise' ? 'Selected' : 'Request a quote',
+pickStarter: function () { self.setState({ plan: 'starter' }); },
+pickBusiness: function () { self.setState({ plan: 'business' }); },
+pickEnterprise: function () { self.setState({ plan: 'enterprise' }); },
+planName: names[plan] + (plan === 'enterprise' ? '' : (annual ? ' (annual)' : ' (monthly)')),
+planNote: plan === 'enterprise' ? 'Tell us about your company and we will prepare a quote.' : 'Tell us about your company and your consultant will call you.'
+};
+}
+}
+</script>
+<script src="assets/demo.js"></script>
+</body>
+</html>

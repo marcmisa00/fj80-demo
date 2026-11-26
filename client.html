@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FJ80 Client Progress and Files</title>
+<meta name="robots" content="noindex">
+<style>
+.demo-home{position:fixed;right:16px;bottom:16px;z-index:50;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border-radius:99px;background:#15302A;color:#FFFFFF !important;font:600 14px/1 Inter,system-ui,sans-serif;text-decoration:none;box-shadow:0 6px 20px rgba(21,48,42,.25)}
+.demo-home:hover{background:#24453D}
+.demo-home:focus-visible{outline:3px solid #E8B04B;outline-offset:2px}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<a class="demo-home" href="index.html">&larr; All screens</a>
+<template id="screen">
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@600;700;800&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F3F2EE}
+a{color:#1F5C4D}a:hover{color:#15302A}
+</style>
+</helmet>
+<div style="background: #F3F2EE; color: #3D4F49; font-family: Inter, system-ui, sans-serif; font-size: 15px; line-height: 1.55; min-height: 100vh; display: flex; flex-wrap: wrap">
+
+<nav aria-label="Portal" style="flex: 1 1 240px; max-width: 100%; background: #15302A; color: #FFFFFF; padding: 20px 16px; display: flex; flex-direction: column; gap: 20px; box-sizing: border-box">
+<div style="display: flex; align-items: center; gap: 10px; padding: 0 8px">
+<span style="width: 40px; height: 40px; border-radius: 10px; background: #E8B04B; color: #15302A; display: flex; align-items: center; justify-content: center; font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; font-size: 14px">FJ80</span>
+<span style="display: flex; flex-direction: column; line-height: 1.2"><strong style="font-size: 15px">Staff Portal</strong><span style="font-size: 12px; color: #B9CEC6">HR Consultancy</span></span>
+</div>
+<div style="display: flex; flex-direction: column; gap: 2px">
+<a href="portal.html" style="display: flex; align-items: center; gap: 10px; padding: 11px 12px; border-radius: 10px; color: #D6E2DD; text-decoration: none">Dashboard</a>
+<a href="portal.html" style="display: flex; align-items: center; gap: 10px; padding: 11px 12px; border-radius: 10px; color: #D6E2DD; text-decoration: none">Bookings</a>
+<a href="client.html" aria-current="page" style="display: flex; align-items: center; gap: 10px; padding: 11px 12px; border-radius: 10px; background: #24453D; color: #FFFFFF; text-decoration: none; font-weight: 600">Clients</a>
+<a href="client.html" style="display: flex; align-items: center; gap: 10px; padding: 11px 12px; border-radius: 10px; color: #D6E2DD; text-decoration: none">Files</a>
+<a href="timekeeping.html" style="display: flex; align-items: center; gap: 10px; padding: 11px 12px; border-radius: 10px; color: #D6E2DD; text-decoration: none">Attendance</a>
+<a href="portal.html" style="display: flex; align-items: center; gap: 10px; padding: 11px 12px; border-radius: 10px; color: #D6E2DD; text-decoration: none">Reports</a>
+<a href="portal.html" style="display: flex; align-items: center; gap: 10px; padding: 11px 12px; border-radius: 10px; color: #D6E2DD; text-decoration: none">Website content</a>
+<a href="portal.html" style="display: flex; align-items: center; gap: 10px; padding: 11px 12px; border-radius: 10px; color: #D6E2DD; text-decoration: none">Team</a>
+</div>
+</nav>
+
+<main style="flex: 999 1 640px; min-width: 0; padding: 28px 32px 48px; display: flex; flex-direction: column; gap: 20px; box-sizing: border-box">
+
+<a href="portal.html" style="font-size: 14px; font-weight: 600; align-self: flex-start; padding: 6px 0">← Clients</a>
+
+<section style="background: #FFFFFF; border: 1px solid #E2E0D8; border-radius: 14px; padding: 24px; display: flex; flex-wrap: wrap; gap: 24px; justify-content: space-between">
+<div style="display: flex; flex-direction: column; gap: 6px">
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 10px"><h1 style="margin: 0; font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; font-size: 28px; color: #15302A">Northgate Agri Trading</h1><span style="font-size: 12px; font-weight: 700; padding: 4px 10px; border-radius: 99px; background: #E6EFEB; color: #1F5C4D">Active</span></div>
+<span style="color: #5E6E68">64 employees · Contact: M. Dela Cruz, HR Supervisor · 0917 000 0000 · sample data</span>
+</div>
+<dl style="margin: 0; display: grid; grid-template-columns: repeat(3, minmax(0, auto)); gap: 4px 28px; font-size: 14px">
+<dt style="color: #5E6E68">Plan</dt><dt style="color: #5E6E68">Consultant</dt><dt style="color: #5E6E68">Renews</dt>
+<dd style="margin: 0; font-weight: 700; color: #15302A">Business, monthly</dd><dd style="margin: 0; font-weight: 700; color: #15302A">Joy</dd><dd style="margin: 0; font-weight: 700; color: #15302A">Nov 3, 2027</dd>
+</dl>
+</section>
+
+<section aria-labelledby="prog-h" style="background: #FFFFFF; border: 1px solid #E2E0D8; border-radius: 14px; padding: 24px; display: flex; flex-direction: column; gap: 20px">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px">
+<h2 id="prog-h" style="margin: 0; font-size: 18px; color: #15302A">Engagement progress</h2>
+<span style="display: flex; align-items: center; gap: 12px; min-width: 260px"><span style="flex: 1; height: 10px; background: #E6EFEB; border-radius: 99px; overflow: hidden"><span style="{{ barStyle }}"></span></span><strong style="font-size: 18px; color: #15302A">{{ pct }}%</strong></span>
+</div>
+
+<ol aria-label="Stages" style="margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 8px">
+<li style="display: flex; flex-direction: column; gap: 6px; padding: 12px; border-radius: 10px; background: #E6EFEB"><span style="font-size: 12px; font-weight: 700; color: #1F5C4D">DONE</span><strong style="color: #15302A">Onboarding</strong></li>
+<li style="display: flex; flex-direction: column; gap: 6px; padding: 12px; border-radius: 10px; background: #E6EFEB"><span style="font-size: 12px; font-weight: 700; color: #1F5C4D">DONE</span><strong style="color: #15302A">Assessment</strong></li>
+<li aria-current="step" style="display: flex; flex-direction: column; gap: 6px; padding: 11px; border-radius: 10px; background: #FFFFFF; border: 2px solid #1F5C4D"><span style="font-size: 12px; font-weight: 700; color: #8A4A12">IN PROGRESS</span><strong style="color: #15302A">Implementation</strong></li>
+<li style="display: flex; flex-direction: column; gap: 6px; padding: 11px; border-radius: 10px; border: 1px solid #E2E0D8"><span style="font-size: 12px; font-weight: 700; color: #5E6E68">NEXT</span><strong style="color: #15302A">Review</strong></li>
+<li style="display: flex; flex-direction: column; gap: 6px; padding: 11px; border-radius: 10px; border: 1px solid #E2E0D8"><span style="font-size: 12px; font-weight: 700; color: #5E6E68">LATER</span><strong style="color: #15302A">Completed</strong></li>
+</ol>
+
+<div style="display: flex; flex-direction: column; gap: 8px">
+<h3 style="margin: 0; font-size: 15px; color: #15302A">Implementation tasks · tick to update progress</h3>
+<template data-sc="for" list="{{ tasks }}" as="t" hint-placeholder-count="4">
+<label style="{{ t.rowStyle }}">
+<input type="checkbox" checked="{{ t.done }}" onChange="{{ t.toggle }}" style="width: 20px; height: 20px; margin: 0; flex: none; accent-color: #1F5C4D">
+<span style="{{ t.textStyle }}">{{ t.name }}</span>
+<span style="font-size: 13px; color: #5E6E68; flex: none">{{ t.owner }}</span>
+<span style="{{ t.dueStyle }}">{{ t.due }}</span>
+</label>
+</template>
+</div>
+
+<div style="display: flex; flex-direction: column; gap: 8px; border-top: 1px solid #EEEDE8; padding-top: 16px">
+<h3 style="margin: 0; font-size: 15px; color: #15302A">Latest notes</h3>
+<p style="margin: 0; font-size: 14px"><strong style="color: #15302A">Joy · Nov 24:</strong> Client sent 6 of 9 missing contracts. Follow up on the rest at Thursday's meeting.</p>
+<p style="margin: 0; font-size: 14px"><strong style="color: #15302A">Ana · Nov 20:</strong> First draft of code of conduct shared for client comments.</p>
+</div>
+</section>
+
+<section aria-labelledby="files-h" style="background: #FFFFFF; border: 1px solid #E2E0D8; border-radius: 14px; padding: 24px; display: flex; flex-direction: column; gap: 16px">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px">
+<h2 id="files-h" style="margin: 0; font-size: 18px; color: #15302A">Client files</h2>
+<div style="display: flex; flex-wrap: wrap; gap: 8px" role="group" aria-label="Folder">
+<template data-sc="for" list="{{ folders }}" as="f" hint-placeholder-count="5">
+<button type="button" onClick="{{ f.pick }}" aria-pressed="{{ f.on }}" style="{{ f.style }}">{{ f.name }}</button>
+</template>
+</div>
+</div>
+<div style="border: 2px dashed #CFCCC2; border-radius: 12px; padding: 18px; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 12px; color: #5E6E68">
+<svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1F5C4D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4M7 9l5-5 5 5"></path><path d="M4 16v4h16v-4"></path></svg>
+<span>Drag files here or</span>
+<button type="button" style="background: #1F5C4D; color: #FFFFFF; border: 0; padding: 10px 16px; border-radius: 9px; font: inherit; font-weight: 600; cursor: pointer; min-height: 44px">Choose files</button>
+<span style="font-size: 13px">PDF, Word, Excel, images · up to 20 MB</span>
+</div>
+<div style="overflow-x: auto">
+<table style="width: 100%; border-collapse: collapse; min-width: 680px; font-size: 14px">
+<thead><tr style="text-align: left; color: #5E6E68; font-size: 13px"><th style="padding: 8px 10px; font-weight: 600">File</th><th style="padding: 8px 10px; font-weight: 600">Folder</th><th style="padding: 8px 10px; font-weight: 600">Added by</th><th style="padding: 8px 10px; font-weight: 600">Date</th><th style="padding: 8px 10px; font-weight: 600">Size</th><th style="padding: 8px 10px; font-weight: 600"><span style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Actions</span></th></tr></thead>
+<tbody>
+<template data-sc="for" list="{{ files }}" as="f" hint-placeholder-count="4">
+<tr style="border-top: 1px solid #EEEDE8">
+<td style="padding: 12px 10px"><span style="display: flex; align-items: center; gap: 10px"><span style="{{ f.extStyle }}">{{ f.ext }}</span><span style="display: flex; flex-direction: column"><strong style="color: #15302A; font-weight: 600">{{ f.name }}</strong><span style="font-size: 12px; color: #5E6E68">{{ f.meta }}</span></span></span></td>
+<td style="padding: 12px 10px">{{ f.folder }}</td>
+<td style="padding: 12px 10px">{{ f.by }}</td>
+<td style="padding: 12px 10px">{{ f.date }}</td>
+<td style="padding: 12px 10px">{{ f.size }}</td>
+<td style="padding: 12px 10px"><a href="#files-h" style="font-weight: 600">Download</a></td>
+</tr>
+</template>
+</tbody>
+</table>
+</div>
+<span style="font-size: 13px; color: #5E6E68">Files marked Confidential open only for the assigned consultant and managers. Every download is logged.</span>
+</section>
+
+</main>
+</div>
+</template>
+<script type="text/plain" id="screen-logic">
+class Component extends DCLogic {
+renderVals() {
+var self = this;
+var st = this.state || {};
+var doneMap = st.done || { t1: true, t2: true };
+var folder = st.folder || 'All';
+var taskList = [
+{ id: 't1', name: 'Set up payroll for 64 employees', owner: 'Joy', due: 'Nov 18' },
+{ id: 't2', name: 'Collect signed employment contracts', owner: 'Joy', due: 'Nov 24' },
+{ id: 't3', name: 'Register new hires with SSS, PhilHealth, Pag-IBIG', owner: 'Joy', due: 'Dec 1' },
+{ id: 't4', name: 'Finalize code of conduct with client comments', owner: 'Ana', due: 'Dec 5' }
+];
+var doneCount = 0;
+var tasks = taskList.map(function (t) {
+var d = !!doneMap[t.id];
+if (d) doneCount++;
+return { name: t.name, owner: t.owner, due: t.due, done: d,
+rowStyle: 'display: flex; flex-wrap: wrap; align-items: center; gap: 12px; padding: 12px 14px; border: 1px solid #E2E0D8; border-radius: 10px; cursor: pointer; background: ' + (d ? '#F7F9F8' : '#FFFFFF'),
+textStyle: 'flex: 1 1 260px; min-width: 0; color: ' + (d ? '#5E6E68' : '#15302A') + '; ' + (d ? 'text-decoration: line-through' : 'font-weight: 500'),
+dueStyle: 'flex: none; font-size: 13px; font-weight: 600; padding: 2px 10px; border-radius: 99px; ' + (d ? 'background: #E6EFEB; color: #1F5C4D' : 'background: #F3F2EE; color: #15302A'),
+toggle: function () { var n = Object.assign({}, doneMap); n[t.id] = !d; self.setState({ done: n }); } };
+});
+var pct = Math.round(40 + 20 * doneCount / taskList.length);
+var folderNames = ['All', 'Contracts', 'Payroll inputs', 'Policies', 'Deliverables'];
+var fileList = [
+{ name: 'Code of conduct draft', ext: 'DOC', meta: 'Version 2', folder: 'Policies', by: 'Ana', date: 'Nov 24', size: '64 KB' },
+{ name: 'Payroll setup summary', ext: 'PDF', meta: 'Version 2', folder: 'Deliverables', by: 'Joy', date: 'Nov 22', size: '210 KB' },
+{ name: 'Employee masterlist, Nov 2026', ext: 'XLS', meta: 'Confidential', folder: 'Payroll inputs', by: 'Joy', date: 'Nov 20', size: '88 KB' },
+{ name: 'Service agreement, signed', ext: 'PDF', meta: 'Confidential', folder: 'Contracts', by: 'Joy', date: 'Nov 3', size: '420 KB' }
+];
+var extColor = { PDF: 'background: #FBE4DE; color: #8F2A16', DOC: 'background: #E1E8F7; color: #24407F', XLS: 'background: #DFF0E6; color: #1B5E36' };
+return {
+tasks: tasks,
+pct: pct,
+barStyle: 'display: block; height: 100%; background: #1F5C4D; width: ' + pct + '%',
+folders: folderNames.map(function (f) {
+var on = f === folder;
+return { name: f, on: on,
+style: 'font: inherit; font-size: 14px; cursor: pointer; min-height: 40px; padding: 8px 14px; border-radius: 99px; ' + (on ? 'background: #15302A; color: #FFFFFF; border: 1px solid #15302A; font-weight: 600' : 'background: #FFFFFF; color: #15302A; border: 1px solid #CFCCC2'),
+pick: function () { self.setState({ folder: f }); } };
+}),
+files: fileList.filter(function (f) { return folder === 'All' || f.folder === folder; }).map(function (f) {
+return Object.assign({}, f, { extStyle: 'flex: none; width: 40px; height: 40px; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 700; ' + extColor[f.ext] });
+})
+};
+}
+}
+</script>
+<script src="assets/demo.js"></script>
+</body>
+</html>

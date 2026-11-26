@@ -1,0 +1,272 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FJ80 My Tasks</title>
+<meta name="robots" content="noindex">
+<style>
+.demo-home{position:fixed;right:16px;bottom:16px;z-index:50;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border-radius:99px;background:#15302A;color:#FFFFFF !important;font:600 14px/1 Inter,system-ui,sans-serif;text-decoration:none;box-shadow:0 6px 20px rgba(21,48,42,.25)}
+.demo-home:hover{background:#24453D}
+.demo-home:focus-visible{outline:3px solid #E8B04B;outline-offset:2px}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<a class="demo-home" href="index.html">&larr; All screens</a>
+<template id="screen">
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@600;700;800&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F3F2EE}
+a{color:#1F5C4D}a:hover{color:#15302A}
+</style>
+</helmet>
+<div style="background: #F3F2EE; color: #3D4F49; font-family: Inter, system-ui, sans-serif; font-size: 15px; line-height: 1.55; min-height: 100vh; display: flex; flex-wrap: wrap">
+
+<nav aria-label="Portal" style="flex: 1 1 240px; max-width: 100%; background: #15302A; color: #FFFFFF; padding: 20px 16px; display: flex; flex-direction: column; gap: 20px; box-sizing: border-box">
+<div style="display: flex; align-items: center; gap: 10px; padding: 0 8px">
+<span style="width: 40px; height: 40px; border-radius: 10px; background: #E8B04B; color: #15302A; display: flex; align-items: center; justify-content: center; font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; font-size: 14px">FJ80</span>
+<span style="display: flex; flex-direction: column; line-height: 1.2"><strong style="font-size: 15px">Staff Portal</strong><span style="font-size: 12px; color: #B9CEC6">HR Consultancy</span></span>
+</div>
+<div style="display: flex; flex-direction: column; gap: 2px">
+<a href="portal.html" style="padding: 11px 12px; border-radius: 10px; color: #D6E2DD; text-decoration: none">Dashboard</a>
+<a href="portal.html" style="padding: 11px 12px; border-radius: 10px; color: #D6E2DD; text-decoration: none">Bookings</a>
+<a href="client.html" style="padding: 11px 12px; border-radius: 10px; color: #D6E2DD; text-decoration: none">Clients</a>
+<a href="timekeeping.html" style="padding: 11px 12px; border-radius: 10px; color: #D6E2DD; text-decoration: none">Attendance</a>
+<a href="projects-board.html" style="padding: 11px 12px; border-radius: 10px; color: #D6E2DD; text-decoration: none">Projects</a>
+<a href="my-tasks.html" aria-current="page" style="display: flex; justify-content: space-between; padding: 11px 12px; border-radius: 10px; background: #24453D; color: #FFFFFF; text-decoration: none; font-weight: 600">My Tasks <span style="font-size: 12px; font-weight: 700; background: #E8B04B; color: #15302A; border-radius: 99px; padding: 1px 8px">7</span></a>
+<a href="team-workload.html" style="padding: 11px 12px; border-radius: 10px; color: #D6E2DD; text-decoration: none">Team workload</a>
+<a href="portal.html" style="padding: 11px 12px; border-radius: 10px; color: #D6E2DD; text-decoration: none">Reports</a>
+</div>
+<div style="display: flex; flex-direction: column; gap: 2px; border-top: 1px solid #2E5047; padding-top: 16px">
+<span style="font-size: 12px; font-weight: 700; letter-spacing: 0.06em; color: #B9CEC6; padding: 0 12px 6px">PROJECTS</span>
+<a href="projects-board.html" style="display: flex; align-items: center; gap: 10px; padding: 9px 12px; border-radius: 10px; color: #D6E2DD; text-decoration: none"><span style="width: 10px; height: 10px; border-radius: 3px; background: #E8B04B"></span>Office operations</a>
+<a href="projects-board.html" style="display: flex; align-items: center; gap: 10px; padding: 9px 12px; border-radius: 10px; color: #D6E2DD; text-decoration: none"><span style="width: 10px; height: 10px; border-radius: 3px; background: #7FB7A4"></span>Payroll season</a>
+<a href="projects-board.html" style="display: flex; align-items: center; gap: 10px; padding: 9px 12px; border-radius: 10px; color: #D6E2DD; text-decoration: none"><span style="width: 10px; height: 10px; border-radius: 3px; background: #9DB4E8"></span>Website content</a>
+<a href="projects-board.html" style="display: flex; align-items: center; gap: 10px; padding: 9px 12px; border-radius: 10px; color: #D6E2DD; text-decoration: none"><span style="width: 10px; height: 10px; border-radius: 3px; background: #E3A6D4"></span>Onboarding playbook</a>
+<button type="button" style="margin-top: 6px; text-align: left; background: transparent; border: 1px dashed #4C6E65; color: #D6E2DD; padding: 9px 12px; border-radius: 10px; font: inherit; font-size: 14px; cursor: pointer; min-height: 44px">+ New project</button>
+</div>
+</nav>
+
+<main style="flex: 999 1 640px; min-width: 0; padding: 28px 32px 48px; display: flex; flex-direction: column; gap: 18px; box-sizing: border-box; max-width: 1100px">
+
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px">
+<div style="display: flex; flex-direction: column; gap: 4px">
+<h1 style="margin: 0; font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; font-size: 28px; color: #15302A">My Tasks</h1>
+<span style="font-size: 14px; color: #5E6E68">Signed in as Ana, HR Associate · {{ summary }} · sample data</span>
+</div>
+<button type="button" onClick="{{ openForm }}" aria-expanded="{{ showForm }}" style="background: #1F5C4D; color: #FFFFFF; border: 0; padding: 0 18px; border-radius: 10px; font: inherit; font-weight: 600; cursor: pointer; min-height: 44px">+ New task</button>
+</div>
+
+<template data-sc="if" value="{{ hasToast }}" hint-placeholder-val="{{ false }}">
+<div role="status" style="background: #E6EFEB; color: #15302A; border-radius: 12px; padding: 12px 16px; font-size: 14px; font-weight: 500">{{ toast }}</div>
+</template>
+
+<template data-sc="if" value="{{ showForm }}" hint-placeholder-val="{{ true }}">
+<section aria-labelledby="new-h" style="background: #FFFFFF; border: 1px solid #E2E0D8; border-radius: 14px; padding: 22px; display: flex; flex-direction: column; gap: 16px">
+<h2 id="new-h" style="margin: 0; font-size: 18px; color: #15302A">New task</h2>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 600; color: #15302A">Task name
+<input type="text" value="{{ form.title }}" onChange="{{ form.setTitle }}" placeholder="e.g. Fix the meeting room projector" style="font: inherit; font-weight: 400; color: #15302A; border: 1px solid #CFCCC2; border-radius: 10px; padding: 0 12px; min-height: 44px">
+</label>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 600; color: #15302A">Details <span style="font-weight: 400; color: #5E6E68">(optional)</span>
+<textarea rows="2" style="font: inherit; font-weight: 400; color: #15302A; border: 1px solid #CFCCC2; border-radius: 10px; padding: 10px 12px; resize: vertical"></textarea>
+</label>
+<fieldset style="margin: 0; padding: 0; border: 0; display: flex; flex-direction: column; gap: 8px">
+<legend style="font-size: 14px; font-weight: 600; color: #15302A; padding: 0 0 8px">Assign to <span style="font-weight: 400; color: #5E6E68">(one or more; anyone on the team)</span></legend>
+<div style="display: flex; flex-wrap: wrap; gap: 8px">
+<template data-sc="for" list="{{ form.people }}" as="p" hint-placeholder-count="5">
+<button type="button" onClick="{{ p.toggle }}" aria-pressed="{{ p.on }}" style="{{ p.style }}"><span style="{{ p.avStyle }}" aria-hidden="true">{{ p.init }}</span>{{ p.label }}</button>
+</template>
+</div>
+</fieldset>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 14px">
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 600; color: #15302A">Project
+<select style="font: inherit; font-weight: 400; color: #15302A; border: 1px solid #CFCCC2; border-radius: 10px; padding: 0 10px; min-height: 44px; background: #FFFFFF"><option>Office operations</option><option>Payroll season</option><option>Website content</option><option>Onboarding playbook</option></select>
+</label>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 600; color: #15302A">Due date
+<input type="date" value="{{ form.due }}" onChange="{{ form.setDue }}" style="font: inherit; font-weight: 400; color: #15302A; border: 1px solid #CFCCC2; border-radius: 10px; padding: 0 10px; min-height: 44px">
+</label>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 600; color: #15302A">Priority
+<select value="{{ form.pri }}" onChange="{{ form.setPri }}" style="font: inherit; font-weight: 400; color: #15302A; border: 1px solid #CFCCC2; border-radius: 10px; padding: 0 10px; min-height: 44px; background: #FFFFFF"><option>Urgent</option><option>High</option><option>Normal</option><option>Low</option></select>
+</label>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 600; color: #15302A">Repeats
+<select style="font: inherit; font-weight: 400; color: #15302A; border: 1px solid #CFCCC2; border-radius: 10px; padding: 0 10px; min-height: 44px; background: #FFFFFF"><option>Does not repeat</option><option>Every day</option><option>Every week</option><option>Every month</option></select>
+</label>
+</div>
+<label style="display: flex; align-items: center; gap: 10px; font-size: 14px; color: #15302A; cursor: pointer; min-height: 40px">
+<input type="checkbox" checked="{{ form.review }}" onChange="{{ form.toggleReview }}" style="width: 18px; height: 18px; margin: 0; accent-color: #1F5C4D">
+I must confirm it before it counts as Done
+</label>
+<template data-sc="if" value="{{ form.hasError }}" hint-placeholder-val="{{ false }}">
+<span role="alert" style="font-size: 14px; font-weight: 600; color: #8F2A16">{{ form.error }}</span>
+</template>
+<div style="display: flex; flex-wrap: wrap; gap: 10px; justify-content: flex-end">
+<button type="button" onClick="{{ form.cancel }}" style="background: #FFFFFF; color: #15302A; border: 1px solid #CFCCC2; padding: 0 18px; border-radius: 10px; font: inherit; font-weight: 600; cursor: pointer; min-height: 44px">Cancel</button>
+<button type="button" onClick="{{ form.create }}" style="background: #1F5C4D; color: #FFFFFF; border: 0; padding: 0 18px; border-radius: 10px; font: inherit; font-weight: 600; cursor: pointer; min-height: 44px">Assign task</button>
+</div>
+</section>
+</template>
+
+<div style="display: flex; flex-wrap: wrap; gap: 6px" role="group" aria-label="Which tasks">
+<template data-sc="for" list="{{ tabs }}" as="t" hint-placeholder-count="2">
+<button type="button" onClick="{{ t.pick }}" aria-pressed="{{ t.on }}" style="{{ t.style }}">{{ t.label }}</button>
+</template>
+</div>
+
+<template data-sc="for" list="{{ groups }}" as="g" hint-placeholder-count="4">
+<section style="background: #FFFFFF; border: 1px solid #E2E0D8; border-radius: 14px; padding: 8px 0">
+<h2 style="{{ g.headStyle }}">{{ g.name }} <span style="color: #5E6E68; font-weight: 600">{{ g.count }}</span></h2>
+<template data-sc="for" list="{{ g.rows }}" as="r" hint-placeholder-count="2">
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px; padding: 10px 18px; border-top: 1px solid #F1F0EB">
+<template data-sc="if" value="{{ r.canTick }}" hint-placeholder-val="{{ true }}">
+<input type="checkbox" checked="{{ r.done }}" onChange="{{ r.toggle }}" aria-label="Mark done: {{ r.title }}" style="width: 20px; height: 20px; margin: 0; flex: none; accent-color: #1F5C4D; cursor: pointer">
+</template>
+<span style="flex: 1 1 260px; min-width: 0; display: flex; flex-direction: column; gap: 2px">
+<a href="projects-list.html" style="{{ r.titleStyle }}">{{ r.title }}</a>
+<span style="font-size: 13px; color: #5E6E68">{{ r.project }} · {{ r.party }}</span>
+</span>
+<span style="{{ r.statusStyle }}">{{ r.statusText }}</span>
+<span style="{{ r.priStyle }}">{{ r.pri }}</span>
+<span style="{{ r.dueStyle }}">{{ r.due }}</span>
+</div>
+</template>
+</section>
+</template>
+
+</main>
+</div>
+</template>
+<script type="text/plain" id="screen-logic">
+class Component extends DCLogic {
+renderVals() {
+var self = this;
+var st = this.state || {};
+var PEOPLE = {
+Joy: { i: 'JO', bg: '#E6EFEB', fg: '#1F5C4D', role: 'Supervisor' },
+Rico: { i: 'RI', bg: '#FDF0DC', fg: '#8A4A12', role: 'IT and admin' },
+Mae: { i: 'MA', bg: '#F3E3F0', fg: '#6B2A5E', role: 'Admin' },
+Ben: { i: 'BE', bg: '#E4E3DC', fg: '#3D4F49', role: 'Staff' }
+};
+var PRI = {
+Urgent: 'background: #FBE4DE; color: #8F2A16',
+High: 'background: #FDF0DC; color: #8A4A12',
+Normal: 'background: #E1E8F7; color: #24407F',
+Low: 'background: #EEEDE8; color: #3D4F49'
+};
+var STATUS = {
+todo: { name: 'To do', pill: 'background: #EEEDE8; color: #3D4F49' },
+doing: { name: 'In progress', pill: 'background: #E1E8F7; color: #24407F' },
+review: { name: 'Needs your review', pill: 'background: #FDF0DC; color: #8A4A12' },
+done: { name: 'Done', pill: 'background: #E6EFEB; color: #1F5C4D' }
+};
+var tab = st.tab || 'me';
+var doneMap = st.done || {};
+var mine = [
+{ id: 'm1', title: 'Submit October expense receipts', project: 'Office operations', from: 'Mae', due: 'Nov 24', when: 'over', pri: 'High' },
+{ id: 'm2', title: 'Prepare agenda for Friday team huddle', project: 'Office operations', from: 'Joy', due: 'Today', when: 'today', pri: 'Normal' },
+{ id: 'm3', title: 'Proofread December client newsletter', project: 'Website content', from: 'Mae', due: 'Today', when: 'today', pri: 'Normal' },
+{ id: 'm4', title: 'Update employee handbook: leave section', project: 'Office operations', from: 'Joy', due: 'Sat, Nov 28', when: 'week', pri: 'Normal' },
+{ id: 'm5', title: 'Collect December leave plans from the team', project: 'Payroll season', from: 'Joy', due: 'Fri, Nov 27', when: 'week', pri: 'High' },
+{ id: 'm6', title: 'Plan team year-end meeting', project: 'Office operations', from: 'Joy', due: 'Dec 12', when: 'later', pri: 'Normal' },
+{ id: 'm7', title: 'Draft 2027 training calendar', project: 'Onboarding playbook', from: 'Joy', due: 'Dec 18', when: 'later', pri: 'Low' }
+];
+var sent = [
+{ id: 's1', title: 'Review October timekeeping corrections', project: 'Office operations', to: 'Rico', due: 'Today', pri: 'High', status: 'review' },
+{ id: 's2', title: 'Scan signed contracts into the shared drive', project: 'Office operations', to: 'Ben', due: 'Fri, Nov 27', pri: 'Normal', status: 'doing' },
+{ id: 's3', title: 'Book venue for year-end meeting', project: 'Office operations', to: 'Mae', due: 'Dec 3', pri: 'Normal', status: 'todo' },
+{ id: 's4', title: 'Post 3 new achievements on the website', project: 'Website content', to: 'Mae', due: 'Nov 21', pri: 'Normal', status: 'done' }
+].concat(st.created || []);
+var form = st.form || { title: '', to: [], due: '', pri: 'Normal', review: true };
+function setForm(patch) { self.setState({ form: Object.assign({}, form, patch), error: '' }); }
+function rowBase(t) {
+return {
+priStyle: 'flex: none; font-size: 12px; font-weight: 700; padding: 2px 8px; border-radius: 99px; ' + PRI[t.pri],
+dueStyle: 'flex: none; width: 96px; text-align: right; font-size: 13px; font-weight: 600; color: ' + (t.when === 'over' ? '#8F2A16' : t.when === 'today' ? '#8A4A12' : '#3D4F49')
+};
+}
+function headStyle(color) { return 'margin: 0; padding: 8px 18px; font-size: 14px; color: ' + color; }
+var groups;
+if (tab === 'me') {
+var rows = mine.map(function (t) {
+var d = !!doneMap[t.id];
+return Object.assign(rowBase(t), {
+id: t.id, when: d ? 'done' : t.when, title: t.title, pri: t.pri, due: t.due, done: d, canTick: true,
+project: t.project, party: 'From ' + t.from + (t.from === 'Joy' ? ' (Supervisor)' : ''),
+statusText: d ? 'Waiting for ' + t.from + ' to confirm' : '',
+statusStyle: d ? 'flex: none; font-size: 12px; font-weight: 700; padding: 2px 8px; border-radius: 99px; background: #FDF0DC; color: #8A4A12' : 'display: none',
+titleStyle: 'font-weight: 600; text-decoration: ' + (d ? 'line-through' : 'none') + '; color: ' + (d ? '#5E6E68' : '#15302A'),
+toggle: function () { var n = Object.assign({}, doneMap); n[t.id] = !d; self.setState({ done: n }); }
+});
+});
+groups = [
+{ k: 'over', name: 'Overdue', color: '#8F2A16' }, { k: 'today', name: 'Today', color: '#8A4A12' },
+{ k: 'week', name: 'This week', color: '#15302A' }, { k: 'later', name: 'Later', color: '#15302A' }, { k: 'done', name: 'Marked done', color: '#1F5C4D' }
+].map(function (g) {
+var r = rows.filter(function (x) { return x.when === g.k; });
+return { name: g.name, count: r.length, rows: r, headStyle: headStyle(g.color) };
+}).filter(function (g) { return g.count > 0; });
+} else {
+var srows = sent.map(function (t) {
+return Object.assign(rowBase(t), {
+status: t.status, title: t.title, pri: t.pri, due: t.due, canTick: false, done: false,
+project: t.project, party: 'To ' + t.to,
+statusText: STATUS[t.status].name,
+statusStyle: 'flex: none; font-size: 12px; font-weight: 700; padding: 2px 8px; border-radius: 99px; ' + STATUS[t.status].pill,
+titleStyle: 'font-weight: 600; text-decoration: none; color: #15302A', toggle: null
+});
+});
+groups = ['review', 'doing', 'todo', 'done'].map(function (k) {
+var r = srows.filter(function (x) { return x.status === k; });
+return { name: STATUS[k].name, count: r.length, rows: r, headStyle: headStyle(k === 'review' ? '#8A4A12' : '#15302A') };
+}).filter(function (g) { return g.count > 0; });
+}
+var openCount = mine.filter(function (t) { return !doneMap[t.id]; }).length;
+var err = st.error || '';
+return {
+summary: openCount + ' open tasks assigned to you, 1 overdue',
+showForm: !!st.showForm,
+openForm: function () { self.setState({ showForm: true, toast: '' }); },
+hasToast: !!st.toast, toast: st.toast || '',
+tabs: [{ k: 'me', label: 'Assigned to me (' + mine.length + ')' }, { k: 'sent', label: 'I assigned (' + sent.length + ')' }].map(function (t) {
+var on = t.k === tab;
+return { label: t.label, on: on,
+style: 'font: inherit; font-size: 14px; cursor: pointer; min-height: 44px; padding: 0 16px; border-radius: 99px; ' + (on ? 'background: #15302A; color: #FFFFFF; border: 1px solid #15302A; font-weight: 600' : 'background: #FFFFFF; color: #15302A; border: 1px solid #CFCCC2'),
+pick: function () { self.setState({ tab: t.k }); } };
+}),
+groups: groups,
+form: {
+title: form.title, due: form.due, pri: form.pri, review: form.review,
+hasError: !!err, error: err,
+setTitle: function (e) { setForm({ title: e.target.value }); },
+setDue: function (e) { setForm({ due: e.target.value }); },
+setPri: function (e) { setForm({ pri: e.target.value }); },
+toggleReview: function () { setForm({ review: !form.review }); },
+people: Object.keys(PEOPLE).map(function (n) {
+var p = PEOPLE[n];
+var on = form.to.indexOf(n) !== -1;
+return { label: n + ' · ' + p.role, init: p.i, on: on,
+avStyle: 'width: 26px; height: 26px; border-radius: 99px; display: inline-flex; align-items: center; justify-content: center; font-size: 10px; font-weight: 700; background: ' + p.bg + '; color: ' + p.fg,
+style: 'display: inline-flex; align-items: center; gap: 8px; font: inherit; font-size: 14px; cursor: pointer; min-height: 44px; padding: 0 14px 0 8px; border-radius: 99px; ' + (on ? 'background: #E6EFEB; color: #15302A; border: 2px solid #1F5C4D; font-weight: 600' : 'background: #FFFFFF; color: #15302A; border: 1px solid #CFCCC2'),
+toggle: function () { setForm({ to: on ? form.to.filter(function (x) { return x !== n; }) : form.to.concat([n]) }); } };
+}),
+cancel: function () { self.setState({ showForm: false, error: '' }); },
+create: function () {
+var title = (form.title || '').trim();
+if (!title) { self.setState({ error: 'Give the task a name.' }); return; }
+if (!form.to.length) { self.setState({ error: 'Pick at least one person to assign it to.' }); return; }
+var due = form.due ? new Date(form.due + 'T00:00:00').toLocaleDateString('en-US', { month: 'short', day: 'numeric' }) : 'No due date';
+var made = form.to.map(function (n, i) { return { id: 'c' + Date.now() + i, title: title, project: 'Office operations', to: n, due: due, pri: form.pri, status: 'todo' }; });
+self.setState({ created: (st.created || []).concat(made), showForm: false, tab: 'sent', error: '',
+form: { title: '', to: [], due: '', pri: 'Normal', review: true },
+toast: 'Task assigned to ' + form.to.join(' and ') + '. They got a notification in the portal and by email.' });
+}
+}
+};
+}
+}
+</script>
+<script src="assets/demo.js"></script>
+</body>
+</html>

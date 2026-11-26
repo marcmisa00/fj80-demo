@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FJ80 Employee Timekeeping</title>
+<meta name="robots" content="noindex">
+<style>
+.demo-home{position:fixed;right:16px;bottom:16px;z-index:50;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border-radius:99px;background:#15302A;color:#FFFFFF !important;font:600 14px/1 Inter,system-ui,sans-serif;text-decoration:none;box-shadow:0 6px 20px rgba(21,48,42,.25)}
+.demo-home:hover{background:#24453D}
+.demo-home:focus-visible{outline:3px solid #E8B04B;outline-offset:2px}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<a class="demo-home" href="index.html">&larr; All screens</a>
+<template id="screen">
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@600;700;800&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F3F2EE}
+a{color:#1F5C4D}a:hover{color:#15302A}
+</style>
+</helmet>
+<div style="background: #F3F2EE; color: #3D4F49; font-family: Inter, system-ui, sans-serif; font-size: 15px; line-height: 1.55; min-height: 100vh; display: flex; flex-wrap: wrap">
+
+<nav aria-label="Portal" style="flex: 1 1 240px; max-width: 100%; background: #15302A; color: #FFFFFF; padding: 20px 16px; display: flex; flex-direction: column; gap: 20px; box-sizing: border-box">
+<div style="display: flex; align-items: center; gap: 10px; padding: 0 8px">
+<span style="width: 40px; height: 40px; border-radius: 10px; background: #E8B04B; color: #15302A; display: flex; align-items: center; justify-content: center; font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; font-size: 14px">FJ80</span>
+<span style="display: flex; flex-direction: column; line-height: 1.2"><strong style="font-size: 15px">Staff Portal</strong><span style="font-size: 12px; color: #B9CEC6">Employee view</span></span>
+</div>
+<div style="display: flex; flex-direction: column; gap: 2px">
+<a href="timekeeping.html" aria-current="page" style="display: flex; align-items: center; gap: 10px; padding: 11px 12px; border-radius: 10px; background: #24453D; color: #FFFFFF; text-decoration: none; font-weight: 600"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg>My attendance</a>
+<a href="timekeeping.html" style="display: flex; align-items: center; gap: 10px; padding: 11px 12px; border-radius: 10px; color: #D6E2DD; text-decoration: none">Correction requests</a>
+<a href="timekeeping.html" style="display: flex; align-items: center; gap: 10px; padding: 11px 12px; border-radius: 10px; color: #D6E2DD; text-decoration: none">My profile</a>
+<a href="portal.html" style="display: flex; align-items: center; gap: 10px; padding: 11px 12px; border-radius: 10px; color: #D6E2DD; text-decoration: none">Dashboard (consultants)</a>
+</div>
+</nav>
+
+<main style="flex: 999 1 640px; min-width: 0; padding: 28px 32px 48px; display: flex; flex-direction: column; gap: 20px; box-sizing: border-box">
+
+<div style="display: flex; flex-direction: column">
+<h1 style="margin: 0; font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; font-size: 28px; color: #15302A">Good morning, Mark</h1>
+<span style="color: #5E6E68">Wednesday, November 25, 2026 · Schedule 8:00 AM to 5:00 PM · sample data</span>
+</div>
+
+<div style="display: flex; flex-wrap: wrap; gap: 20px; align-items: stretch">
+
+<section aria-labelledby="clock-h" style="flex: 3 1 380px; min-width: 0; background: #FFFFFF; border: 1px solid #E2E0D8; border-radius: 14px; padding: 24px; display: flex; flex-direction: column; gap: 14px">
+<h2 id="clock-h" style="margin: 0; font-size: 14px; font-weight: 500; color: #5E6E68">Current time (Philippine time)</h2>
+<strong style="font-family: 'Plus Jakarta Sans', sans-serif; font-size: 48px; line-height: 1; color: #15302A">{{ now }}</strong>
+<span role="status" style="font-size: 15px; color: #5E6E68">{{ status }}</span>
+<div role="group" aria-label="Clock buttons" style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px">
+<template data-sc="for" list="{{ buttons }}" as="b" hint-placeholder-count="4">
+<button type="button" onClick="{{ b.press }}" disabled="{{ b.locked }}" aria-pressed="{{ b.next }}" style="{{ b.style }}">{{ b.label }}</button>
+</template>
+</div>
+</section>
+
+<section aria-labelledby="cut-h" style="flex: 2 1 280px; min-width: 0; background: #FFFFFF; border: 1px solid #E2E0D8; border-radius: 14px; padding: 24px; display: flex; flex-direction: column; gap: 14px">
+<h2 id="cut-h" style="margin: 0; font-size: 17px; color: #15302A">This cut-off (Nov 16–30)</h2>
+<div style="display: flex; justify-content: space-between; gap: 12px"><span style="color: #5E6E68">Days present</span><strong style="color: #15302A">7</strong></div>
+<div style="display: flex; justify-content: space-between; gap: 12px"><span style="color: #5E6E68">Late</span><strong style="color: #15302A">2 times · 18 min</strong></div>
+<div style="display: flex; justify-content: space-between; gap: 12px"><span style="color: #5E6E68">Undertime</span><strong style="color: #15302A">0 min</strong></div>
+<div style="display: flex; justify-content: space-between; gap: 12px"><span style="color: #5E6E68">Hours this week</span><strong style="color: #15302A">24.5 h</strong></div>
+<span style="font-size: 13px; color: #5E6E68; margin-top: auto">Late and undertime follow FJ80's grace period and schedule.</span>
+</section>
+</div>
+
+<section aria-labelledby="log-h" style="background: #FFFFFF; border: 1px solid #E2E0D8; border-radius: 14px; padding: 24px; display: flex; flex-direction: column; gap: 12px">
+<h2 id="log-h" style="margin: 0; font-size: 17px; color: #15302A">Attendance log</h2>
+<div style="overflow-x: auto">
+<table style="width: 100%; border-collapse: collapse; min-width: 640px; font-size: 14px">
+<thead><tr style="text-align: left; color: #5E6E68; font-size: 13px"><th style="padding: 8px 10px; font-weight: 600">Date</th><th style="padding: 8px 10px; font-weight: 600">Time In</th><th style="padding: 8px 10px; font-weight: 600">Lunch Out</th><th style="padding: 8px 10px; font-weight: 600">Lunch In</th><th style="padding: 8px 10px; font-weight: 600">Time Out</th><th style="padding: 8px 10px; font-weight: 600">Status</th></tr></thead>
+<tbody>
+<tr style="border-top: 1px solid #EEEDE8"><td style="padding: 12px 10px; font-weight: 600; color: #15302A">Nov 25 Wed</td><template data-sc="for" list="{{ today }}" as="c" hint-placeholder-count="4"><td style="padding: 12px 10px">{{ c }}</td></template><td style="padding: 12px 10px; font-weight: 600; color: #15302A">{{ todayStatus }}</td></tr>
+<tr style="border-top: 1px solid #EEEDE8"><td style="padding: 12px 10px">Nov 24 Tue</td><td style="padding: 12px 10px">8:12 AM</td><td style="padding: 12px 10px">12:01 PM</td><td style="padding: 12px 10px">12:58 PM</td><td style="padding: 12px 10px">5:03 PM</td><td style="padding: 12px 10px; font-weight: 600; color: #8A4A12">Late 12 min</td></tr>
+<tr style="border-top: 1px solid #EEEDE8"><td style="padding: 12px 10px">Nov 23 Mon</td><td style="padding: 12px 10px">7:49 AM</td><td style="padding: 12px 10px">12:00 PM</td><td style="padding: 12px 10px">1:00 PM</td><td style="padding: 12px 10px">5:00 PM</td><td style="padding: 12px 10px; color: #5E6E68">On time</td></tr>
+<tr style="border-top: 1px solid #EEEDE8"><td style="padding: 12px 10px">Nov 20 Fri</td><td style="padding: 12px 10px">8:06 AM</td><td style="padding: 12px 10px">12:02 PM</td><td style="padding: 12px 10px">12:59 PM</td><td style="padding: 12px 10px">5:01 PM</td><td style="padding: 12px 10px; font-weight: 600; color: #8A4A12">Late 6 min</td></tr>
+</tbody>
+</table>
+</div>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px">
+<button type="button" style="background: #FFFFFF; color: #15302A; border: 1px solid #CFCCC2; padding: 11px 18px; border-radius: 10px; font: inherit; font-weight: 600; cursor: pointer; min-height: 44px">Request a time correction</button>
+<span style="font-size: 13px; color: #5E6E68">Missed a punch? HR approves every fix, and each one is logged.</span>
+</div>
+</section>
+
+</main>
+</div>
+</template>
+<script type="text/plain" id="screen-logic">
+class Component extends DCLogic {
+renderVals() {
+var self = this;
+var step = (this.state && this.state.step != null) ? this.state.step : 1;
+var names = ['Time In', 'Lunch Out', 'Lunch In', 'Time Out'];
+var times = ['7:56 AM', '12:00 PM', '12:59 PM', '5:02 PM'];
+var done = step >= 4;
+var base = 'font: inherit; font-size: 16px; border-radius: 12px; min-height: 56px; padding: 12px; ';
+return {
+now: times[Math.min(step, 4) - 1],
+status: done ? 'Timed out at 5:02 PM · see you tomorrow' : names[step - 1] + ' at ' + times[step - 1] + ' · next: ' + names[step],
+buttons: names.map(function (n, i) {
+var past = i < step, next = i === step;
+return {
+label: past ? n + ' ✓ ' + times[i] : n,
+locked: !next,
+next: next,
+style: base + (next ? 'background: #1F5C4D; color: #FFFFFF; border: 1px solid #1F5C4D; font-weight: 700; cursor: pointer'
+: past ? 'background: #E6EFEB; color: #1F5C4D; border: 1px solid #E6EFEB; font-weight: 600; cursor: default'
+: 'background: #FFFFFF; color: #8C918D; border: 1px solid #E2E0D8; cursor: not-allowed'),
+press: function () { self.setState({ step: i + 1 }); }
+};
+}),
+today: times.map(function (t, i) { return i < step ? t : '—'; }),
+todayStatus: done ? 'On time' : 'Working'
+};
+}
+}
+</script>
+<script src="assets/demo.js"></script>
+</body>
+</html>
